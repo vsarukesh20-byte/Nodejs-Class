@@ -4,11 +4,13 @@ const app = express()
 const bodyparser = require("body-parser")
 const userRouter = require("./src/router/userRouter")
 const productRouter = require("./src/router/productRouter")
+const wishlistRouter = require("./src/router/wishlistRouter")
 
 
 app.use(bodyparser.json())
 app.use("/user", userRouter)
 app.use("/product",productRouter)
+app.use("/wishlist", wishlistRouter)
 
 db.on("open",()=>{
     app.listen(8080,()=>{
