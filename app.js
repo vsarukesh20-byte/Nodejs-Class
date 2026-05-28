@@ -1,12 +1,13 @@
 const express = require("express")
 const db = require("./src/database/config")
 const app = express()
+const cors = require("cors")
 const bodyparser = require("body-parser")
 const userRouter = require("./src/router/userRouter")
 const productRouter = require("./src/router/productRouter")
 const wishlistRouter = require("./src/router/wishlistRouter")
 
-
+app.use(cors())
 app.use(bodyparser.json())
 app.use("/user", userRouter)
 app.use("/product",productRouter)

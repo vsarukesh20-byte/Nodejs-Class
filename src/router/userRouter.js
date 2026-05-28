@@ -12,4 +12,7 @@ router.put("/update/user/:id",userController.updateUser)
 // login
 router.post("/login",userController.login)
 
+// get user with wishlist data
+router.get("/get/user/wishlist/:id",userController.getUserWishlistData)
+
 module.exports = router

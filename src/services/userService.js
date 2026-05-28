@@ -93,11 +93,59 @@ const login = async(body)=>{
         return { message: "Login successful", token:token , success: true}
     }
 }
+
+const getUserWishlistData = async(id)=>{
+    const result = await userModel.aggregate([
+        {
+            $match:{ _id: new mongoose.Types.ObjectId(id)}
+        },
+        {
+            $lookup:{
+                from:"wishlists",
+                localField:"_id",
+                foreignField:"userId",
+                as:"wishlistData"
+            }
+        },
+        {
+            $lookup:{
+                from:"products",
+                localField:"wishlistData.productId",
+                foreignField:"_id",
+                as:"productData",
+                pipeline:[{
+                      $project:{
+                        productName:1,
+                        price:1,
+                        model:1,
+                        color:1
+                    }
+                }
+                  
+                ]
+            }
+        },
+        {
+            $project:{
+                name:1,
+                mobile:1,
+                age:1,
+                email:1,
+                productData:1,
+                wishlistCount: {$size:"$productData"},
+                totalAmount:{$sum:"$productData.price"}
+            }
+        }
+    ])
+    return result
+
+}
 module.exports = {
     user,
     getUser,
     getSpecificUserData,
     deleteUserData,
     updateUserData,
-    login
+    login,
+    getUserWishlistData
 }

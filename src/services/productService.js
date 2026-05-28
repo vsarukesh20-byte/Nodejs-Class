@@ -6,7 +6,12 @@ const createProduct = async(body)=>{
     const data = await productModel.create(body)
     return data
 }
+const getProducts = async()=>{
+    const product = await productModel.find({})
+    return product
+}
 
 module.exports = {
-    createProduct
+    createProduct,
+    getProducts
 }

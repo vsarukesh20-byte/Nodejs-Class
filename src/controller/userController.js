@@ -44,12 +44,19 @@ const login = async(req,res)=>{
 
 }
 
+
+const getUserWishlistData = async(req,res)=>{
+    const data = await userService.getUserWishlistData(req.params.id)
+    res.send(data)
+
+}
 module.exports = {
     createUser,
     getUserData,
     getSpecificUser,
     deleteUser,
     updateUser,
-    login
+    login,
+    getUserWishlistData
 
 }
